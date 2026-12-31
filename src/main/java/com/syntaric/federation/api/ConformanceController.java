@@ -53,7 +53,7 @@ public class ConformanceController {
         // pre- and post-amendment shapes. It reports only which release this
         // gateway was built against.
         federation.put("spec_version", "1.1");
-        // §7a.2: the targeting mechanisms are deliberately NOT declared. Both the
+        // §7a.2: the targeting mechanisms are NOT declared. Both the
         // FROM ENDPOINT directive and the openEHR-federation-endpoint header are
         // mandatory at every conformant gateway (N35), so the only conformant
         // declaration would be "both" and a client learns nothing from it.
@@ -88,7 +88,7 @@ public class ConformanceController {
         // N43: no fan-out template upload (DefinitionController). N44 / §12.7:
         // the gateway holds stored queries in its own registry and expands them
         // into a fan-out when invoked by name; it does not distribute the
-        // definitions to nodes. The three are independent booleans by design.
+        // definitions to nodes. The three are independent.
         final Map<String, Object> definition = new LinkedHashMap<>();
         definition.put("fan_out_template_upload", false);
         definition.put("stored_query_registry", true);
@@ -104,7 +104,7 @@ public class ConformanceController {
                 : Map.of("jwks_uri", properties.federation().jwksUri()));
         // §7a.2 definition-area-split: `its_rest.definition` describes the area,
         // `definition.stored_query_registry` one artefact within it — templates
-        // route to one node, stored queries live here. Free-form by design.
+        // route to one node, stored queries live here. Free-form.
         final Map<String, Object> itsRest = new LinkedHashMap<>();
         itsRest.put("query", "federated");
         itsRest.put("ehr", "routed");

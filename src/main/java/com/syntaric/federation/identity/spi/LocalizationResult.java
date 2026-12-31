@@ -15,7 +15,7 @@ import java.util.Set;
  * silence flaw the PIXm client already has — a query returns nothing and looks
  * like a legitimate empty result. {@link Outcome} keeps the two apart so the
  * pipeline can apply {@code federation.localization.on-failure} to one and report the
- * other as an honest negative.
+ * other as "nothing found".
  *
  * <p><b>A localization result names candidates, never nodes cleared to
  * answer</b> (spec §14, §14.4). Presence in {@link #endpointIds} means "ask
@@ -114,7 +114,7 @@ public record LocalizationResult(
     /**
      * Whether this node is a candidate to <b>ask</b>.
      *
-     * <p>Deliberately not named anything suggesting permission: §14.4 forbids
+     * <p>Not named anything suggesting permission: §14.4 forbids
      * inferring consent from presence. The node still applies N27.
      */
     public boolean includes(final String endpointId) {

@@ -21,13 +21,11 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * A federation with no members configured is <b>healthy but empty</b>, not broken
- * (plan 3 §E3, plan 4 M0).
+ * A federation with no members configured is <b>healthy but empty</b>, not broken.
  *
  * <p>This is the first thing an operator sees on a brand-new deployment, and it is
- * what the SPA's {@code .empty-first} state renders against. It matters beyond M0:
- * M1 removes YAML seeding (§A2), at which point an empty registry stops being an
- * edge case and becomes the default first-run experience.
+ * what the SPA's {@code .empty-first} state renders against. Every
+ * deployment without a bootstrap document starts like this.
  *
  * <p>Runs against its own Postgres with <b>no</b> {@code federation.registry.*} seed, so
  * the tables really are empty rather than emptied.
@@ -49,7 +47,7 @@ class EmptyRegistryIT {
         registry.add("spring.datasource.username", EMPTY_DB::getUsername);
         registry.add("spring.datasource.password", EMPTY_DB::getPassword);
         registry.add("federation.identity.mode", () -> "static");
-        // Deliberately no federation.registry.* seed: this is a first-run deployment.
+        // No federation.registry.* seed: this is a first-run deployment.
     }
 
     @LocalServerPort

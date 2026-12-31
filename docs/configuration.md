@@ -23,7 +23,7 @@ client discovers what it is talking to.
 client assertions against. §13.1 requires the location be *discoverable*, not
 that the gateway host it — point this at wherever your PKI already serves the key
 set. Left unset, the `auth` block is omitted from the self-description entirely,
-which is honest but leaves a node unable to verify without an out-of-band
+which leaves a node unable to verify without an out-of-band
 arrangement.
 
 ## Timeouts
@@ -212,7 +212,7 @@ lets every member node learn that someone asked about this patient, which is
 precisely what localization exists to prevent. It is a deliberate, audited
 deployment choice, never a silent degradation.
 
-**`timeout`** is separate from the fan-out budget on purpose. The localization
+**`timeout`** is separate from the fan-out budget. The localization
 call happens inside the clinical request, so without its own bound a slow
 national service silently eats the allowance and member nodes start reporting
 `time-out` for a reason that has nothing to do with them.

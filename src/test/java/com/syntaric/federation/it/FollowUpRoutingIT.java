@@ -28,8 +28,8 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Plan M6: uid-parsed follow-up routing, controlling-system write rules
- * (N23/N36), ehr_id routing priority and collision handling (N41/N42).
+ * Uid-parsed follow-up routing, controlling-system write rules (N23/N36), ehr_id
+ * routing priority and collision handling (N41/N42).
  *
  * <p>Executes spec §16.3 Track 6 (a follow-up read/write is located by the
  * path {@code ehr_id}, with {@code creating_system_id} as step 4 and as the

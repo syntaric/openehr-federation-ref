@@ -85,8 +85,8 @@ class ArchitectureTest {
                     .resideInAnyPackage(ROOT + "registry..", ROOT + "outbound..", ROOT + "identity..");
 
     /**
-     * <b>Invariant 0, made structural.</b> The fan-out is the hottest path here
-     * and must reach no persistence at all.
+     * <b>Invariant 0, as a rule.</b> The fan-out is the hottest path
+     * here and must reach no persistence at all.
      *
      * <p>This is the regression guard for a real breach: {@code sampleLatency}
      * once called {@code RegistryService.recordLatency()} on the dispatch thread,

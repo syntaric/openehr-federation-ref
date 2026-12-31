@@ -10,7 +10,7 @@ import org.ehrbase.openehr.sdk.aql.dto.select.SelectExpression;
 /**
  * N14/N39: an undirected aggregate must be rejected with 400 and a reason —
  * never answered with per-node aggregate rows. A directed single-node aggregate
- * is dispatched unchanged. Decomposable aggregates are deferred in v1.
+ * is dispatched unchanged. Decomposable aggregates are not supported.
  */
 public final class AggregatePolicy {
 

@@ -17,7 +17,7 @@ import java.io.IOException;
 /**
  * N43/CP-34: every {@code /v1/definition/template/…} request routes to one
  * explicitly chosen node — never an implicit pick, never a merged template
- * catalogue. Fan-out template upload is not offered in v1 (declared in OPTIONS).
+ * catalogue. Fan-out template upload is not offered (declared in OPTIONS).
  *
  * <p>The mapping is the template sub-area only. ITS-REST's definition area has
  * two artefacts, templates and stored queries, and the second is held in this

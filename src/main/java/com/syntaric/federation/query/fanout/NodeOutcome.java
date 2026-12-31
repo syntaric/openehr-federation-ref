@@ -47,7 +47,7 @@ public record NodeOutcome(
      * Known node, not reachable — and, on this gateway, also a node that
      * <em>answered with an HTTP error</em>.
      *
-     * <p>That second use is a deliberate reading of a gap in §11.1: the closed
+     * <p>That second use fills a gap in §11.1: the closed
      * seven-value status set has no member for "asked, answered with a failure",
      * while §11.4 treats that case as its own failure class ({@code 424} rather
      * than {@code 504}). Rather than invent an eighth value the published schema
@@ -130,8 +130,8 @@ public record NodeOutcome(
      * Whether the gateway actually dispatched a query to this endpoint — i.e.
      * whether there was a request to time (§9.5, N40).
      *
-     * <p>Distinct from {@link #inScope()}, and deliberately so: {@code
-     * not-resolved} is <em>in scope</em> (the node was selected, so its absence
+     * <p>Distinct from {@link #inScope()}:
+     * {@code not-resolved} is <em>in scope</em> (the node was selected, so its absence
      * from the answer is real coverage information and clears {@code complete})
      * yet was <em>never dispatched to</em> — Step-1 identity resolution settles it
      * before any node query exists. {@code latency_ms} follows dispatch, not

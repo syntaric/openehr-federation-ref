@@ -247,9 +247,8 @@ class IdentityResolutionPipelineLocalizationTest {
     }
 
     /**
-     * Invariant 0's reasoning applied to localization: a hung national service
-     * must not spend the clinical fan-out budget. It fails as a localizer,
-     * inside its own timeout.
+     * A hung national service must not spend the clinical fan-out budget. It fails as
+     * a localizer, inside its own timeout.
      */
     @Test
     void aHangingBackendIsBoundedByTheLocalizationTimeout() {

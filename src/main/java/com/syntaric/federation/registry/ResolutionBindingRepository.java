@@ -14,6 +14,6 @@ public interface ResolutionBindingRepository extends ListCrudRepository<Resoluti
 
     List<ResolutionBinding> findByLocalEhrId(final String localEhrId);
 
-    /** Reference count for the node delete policy (plan 3 §A1). */
+    /** Reference count for the node delete policy. */
     long countByNodeId(final String nodeId);
 }

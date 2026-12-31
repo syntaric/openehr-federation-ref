@@ -47,9 +47,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * <p>The mode must still be set to something other than {@code none}: under
  * {@code none} the pipeline short-circuits to the ask-all fallback and never
  * consults a localizer at all — correctly, since that is what {@code none}
- * means. Setting it forks a Spring context, which is the cost of testing this
- * layer honestly; one forked context here replaces the two the regional ITs
- * needed.
+ * means. Setting it forks a Spring context.
  *
  * <p><b>CP-19 and consent.</b> N27 places consent enforcement on the node, and
  * N27a is explicit that a deployment with <b>no</b> consent service is fully
@@ -117,7 +115,7 @@ class LocalizationPolicyIT extends IntegrationTestBase {
     /**
      * Clears cached localization decisions before <b>and after</b> every test.
      *
-     * <p>Not incidental tidying. A denial is deliberately written to
+     * <p>Not incidental tidying. A denial is written to
      * {@code resolution_binding} with a 15-minute {@code cache-ttl} so the next
      * query inside the window skips the localization call entirely — the feature
      * working as designed. But the whole IT suite shares one Postgres, so a
@@ -234,7 +232,7 @@ class LocalizationPolicyIT extends IntegrationTestBase {
      * The disagreement case (§16 scenario 7(c), §14.4): localization names a
      * node, and the node refuses on consent anyway.
      *
-     * <p>This is the whole point of the separation. The localizer said "records
+     * <p>The localizer said "records
      * are here"; the node is the consent authority and says "you may not have
      * them". The gateway must not treat its own localization hit as
      * authorisation, must not fail the query, and must report the refusal.

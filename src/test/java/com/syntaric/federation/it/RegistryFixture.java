@@ -18,15 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Inserts registry rows for integration tests.
  *
- * <p>Replaces the {@code federation.registry.*} {@code @DynamicPropertySource} seeding
- * the ITs used to rely on. YAML seeding is gone (plan 3 §A2): the database is the
- * single source of truth, so tests now populate it the same way the admin API
- * does rather than through a config path that no longer exists in production.
+ * <p>The database is the only source of truth, so tests fill it directly.
  *
- * <p>Registering the {@code system_id -> node} mapping alongside the node is not
- * incidental — {@code RegistrySeeder} used to write that row too, and follow-up
- * routing resolves {@code creating_system_id} through it. Omitting it here would
- * leave routing ITs failing for a reason that has nothing to do with what they
+ * <p>Registering the {@code system_id -> node} mapping alongside the node is needed:
+ * follow-up routing resolves {@code creating_system_id} through it. Omitting it here
+ * would leave routing ITs failing for a reason that has nothing to do with what they
  * test.
  */
 @Component

@@ -8,13 +8,13 @@ import org.springframework.data.relational.core.mapping.Table;
 /**
  * One source's connection details.
  *
- * <p><b>Component order is load-bearing.</b> Spring Data JDBC binds by name, but
- * {@code JdbcAggregateTemplate.insert} writes the columns in declaration order
- * and every construction site here is positional — so a component inserted in
- * the wrong place misbinds silently rather than failing to compile. New columns
- * go at the end, and {@code RegistryImportIT} round-trips every one of them
- * through a document with a distinctive value per component, so a shift by one
- * lands the wrong value in the wrong column and fails loudly.
+ * <p><b>The order of the components matters.</b> Spring Data JDBC binds by name, but
+ * {@code JdbcAggregateTemplate.insert} writes the columns in declaration order and
+ * every construction site here is positional — so a component inserted in the wrong
+ * place misbinds silently rather than failing to compile. New columns go at the end,
+ * and {@code RegistryImportIT} round-trips every one of them through a document with
+ * a distinctive value per component, so a shift by one lands the wrong value in the
+ * wrong column and fails loudly.
  *
  * <p>The {@code *Enc} components hold ciphertext ({@code RegistrySecretCipher}),
  * never a plaintext secret, and are {@code @JsonIgnore}d so they cannot reach
@@ -66,7 +66,7 @@ public record Endpoint(
 
     /**
      * {@code @JsonIgnore} on the two {@code *Enc} components is the export half
-     * of the secret contract, and it is deliberately on the domain record rather
+     * of the secret contract, and it is on the domain record rather
      * than on a DTO: a registry document serialises {@link Endpoint} directly,
      * and that document is exactly what the bootstrap loader accepts back.
      *
@@ -109,7 +109,7 @@ public record Endpoint(
     }
 
     /**
-     * Derived from {@link #status}, and deliberately not serialized.
+     * Derived from {@link #status}, and not serialized.
      *
      * <p>Without {@code @JsonIgnore} this appears in a serialised registry
      * document as an extra {@code "active"} field that is not a record component

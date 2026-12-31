@@ -8,7 +8,7 @@ import org.springframework.data.relational.core.mapping.Table;
  * An external identifier by which a localization service names a member node
  * (N4 / CP-5).
  *
- * <p>Deliberately a side table rather than columns on {@code node}: a node may
+ * <p>A side table rather than columns on {@code node}: a node may
  * legitimately carry several identifiers of the same system — one gateway
  * fronting two XCPD communities is an ordinary arrangement — and the set of
  * systems grows with every localizer the federation learns to speak to.

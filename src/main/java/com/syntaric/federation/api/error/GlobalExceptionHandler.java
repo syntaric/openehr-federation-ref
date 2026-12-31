@@ -79,7 +79,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * A referenced registry row cannot be hard-deleted (plan 3 §A1).
+     * A referenced registry row cannot be hard-deleted.
      *
      * <p>The reference counts are part of the response body, not just the prose:
      * the console renders them, and they are what tells the operator whether to
@@ -106,11 +106,10 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Bean-validation failures on the admin DTOs, as RFC 9457 (plan 3 §A3).
+     * Bean-validation failures on the admin DTOs, as RFC 9457.
      *
      * <p>Field errors are reported per field so the form can attach each message
-     * to its own control rather than showing one merged string above the whole
-     * form — which is what the add/edit mockup renders under {@code system_id}.
+     * to its own control rather than showing one merged string above the whole form.
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Object> handleValidation(final MethodArgumentNotValidException ex) {
@@ -148,8 +147,7 @@ public class GlobalExceptionHandler {
 
     /**
      * A malformed query parameter — {@code ?from=yesterday}, {@code ?size=big} —
-     * is the caller's mistake, so 400 rather than the catch-all's 500 (M5's
-     * RFC 9457 pass).
+     * is the caller's mistake, so 400 rather than the catch-all's 500.
      *
      * <p>Every admin read takes {@code from}/{@code to} as ISO instants and
      * {@code page}/{@code size} as ints, all of them arriving from a hand-editable
@@ -193,7 +191,7 @@ public class GlobalExceptionHandler {
      * A body that is not parseable JSON, or does not fit the DTO — 400, not the
      * catch-all's 500.
      *
-     * <p>The parser's own message is deliberately not forwarded: it quotes the
+     * <p>The parser's own message is not forwarded: it quotes the
      * offending input back, and on this surface that input can be a registry
      * import document.
      */
@@ -242,9 +240,8 @@ public class GlobalExceptionHandler {
 
     /**
      * The admin surface answers RFC 9457; {@code /v1/**} answers the openEHR error
-     * shape (plan 3, architectural constraints). Matching on the path rather than
-     * on the controller keeps the two answers together in one place, where the
-     * asymmetry is visible.
+     * shape. Matching on the path rather than on the controller keeps the two answers
+     * together in one place, where the asymmetry is visible.
      */
     private static boolean isAdmin(final HttpServletRequest request) {
         return request.getRequestURI().startsWith("/admin");

@@ -25,8 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * {@code /.well-known/oauth-authorization-server}. Both answer the same
  * question, so the caching, timeout and failure rules below are shared.
  *
- * <p><b>⚠ Invariant 0 — this is the one part of the feature that adds an HTTP
- * call to the clinical path.</b> Everything about its shape is that constraint:
+ * <p><b>⚠ This adds an HTTP call to the clinical path.</b> So that it costs as little as possible:
  *
  * <ul>
  *   <li>It is consulted <b>only</b> when the endpoint's token-endpoint column is
@@ -59,7 +58,7 @@ public class TokenEndpointDiscovery {
      */
     private static final Duration POSITIVE_TTL = Duration.ofHours(1);
     /**
-     * Deliberately short. A node that does not publish the document is the
+     * Short. A node that does not publish the document is the
      * common case for RFC 8414, and this window is what keeps that from costing
      * a timeout per token refresh — but it must also let an operator who has
      * just deployed the document see it work without waiting an hour.

@@ -24,9 +24,8 @@ import static org.mockito.Mockito.mock;
 
 /**
  * Token endpoint discovery — the one part of this feature that adds an HTTP call
- * to the clinical path, so the properties pinned here are the Invariant 0 ones:
- * an explicit value skips discovery entirely, and a failure is cached rather
- * than repeated per token refresh.
+ * to the clinical path, so an explicit value skips discovery entirely, and a failure
+ * is cached rather than repeated per token refresh.
  */
 class TokenEndpointDiscoveryTest {
 
@@ -139,9 +138,9 @@ class TokenEndpointDiscoveryTest {
     }
 
     /**
-     * Invariant 0. Without negative caching a node that does not publish the
-     * document is hit once per token refresh, forever, each miss adding its full
-     * timeout to a clinical request.
+     * Without negative caching a node that does not publish the document is hit once
+     * per token refresh, forever, each miss adding its full timeout to a clinical
+     * request.
      */
     @Test
     @DisplayName("a discovery failure is cached, so it is not retried on the next request")

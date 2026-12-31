@@ -15,7 +15,7 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** M1 verification: {@code OPTIONS {base}/} returns the spec-shaped self-description. */
+/** {@code OPTIONS {base}/} returns the spec-shaped self-description. */
 class ConformanceOptionsIT extends IntegrationTestBase {
 
     @Test
@@ -145,10 +145,10 @@ class ConformanceOptionsIT extends IntegrationTestBase {
      * A known p50 is surfaced; an unknown one is omitted rather than reported as
      * zero.
      *
-     * <p>The distinction is the point. {@code latency_ms_p50} is advisory
+     * <p>{@code latency_ms_p50} is advisory
      * information a client may use to set its own expectations, and a node that
      * has simply never been measured must not be described as instantaneous —
-     * omission says "no data", which is the honest answer.
+     * omission says "no data".
      *
      * <p><b>Nothing in this build writes the column.</b> Aggregating observed
      * latency into a p50 is a telemetry concern this gateway does not implement;

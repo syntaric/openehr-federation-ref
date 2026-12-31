@@ -27,13 +27,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * <b>Invariant 0, rule 2 — the fan-out performs no synchronous database work.</b>
+ * <b>Invariant 0: the fan-out performs no synchronous database work.</b>
  *
- * <p>This is the regression guard for the breach M2 removed: {@code sampleLatency}
- * called {@code RegistryService.recordLatency()} on the dispatch thread, doing an
- * INSERT, a {@code findTop100…} SELECT and an endpoint UPDATE per node per query.
- * It was exception-wrapped, so it satisfied "never fail" and nothing in the suite
- * noticed it violated "never delay".
+ * <p>Such work delays every query, and no other test notices as long as it doesn't
+ * fail.
  *
  * <p>Two assertions, because either alone can be defeated:
  *
@@ -46,8 +43,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  *       against a static call or a service-locator lookup.</li>
  * </ul>
  *
- * <p>Deliberately not a {@code @SpringBootTest}: the point is that this path needs
- * no database, and a test that boots one cannot demonstrate that.
+ * <p>Not a {@code @SpringBootTest}: a test that boots a database can't show that this
+ * path needs none.
  */
 @Tag("CP-31")
 class FanOutNoDbWritesTest {
@@ -87,8 +84,7 @@ class FanOutNoDbWritesTest {
             }
             String type = field.getType().getName();
             assertThat(type)
-                    .as("FanOutExecutor.%s — the fan-out must reach no persistence "
-                            + "(Invariant 0 rule 2); this is how recordLatency got onto "
+                    .as("FanOutExecutor.%s — the fan-out must reach no persistence on "
                             + "the request thread", field.getName())
                     .doesNotContain("registry")
                     .doesNotContain("monitoring")

@@ -17,7 +17,7 @@ import java.util.Optional;
 
 /**
  * IHE PIXm {@code $ihe-pix} binding over plain {@link RestClient} — two small
- * Jackson records instead of a HAPI FHIR dependency (plan decision #5). The
+ * Jackson records instead of a HAPI FHIR dependency. The
  * per-endpoint PIX manager URL comes from the registry
  * ({@code endpoint.pix_manager_url}). Active when {@code federation.identity.mode=pixm}.
  *

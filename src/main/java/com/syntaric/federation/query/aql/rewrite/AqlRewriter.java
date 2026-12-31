@@ -23,13 +23,12 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * AST surgery confined to one shape (plan decision #1): every subject predicate
- * — whichever carrier named the patient (§5.4.3) — becomes
- * {@code e/ehr_id/value = '$$FEDERATION_EHR_ID$$'}, the namespace predicates
- * resolution consumed are dropped, subject projections are removed, and the
- * query is rendered ONCE. Per-node dispatch is a plain string substitution of
- * the placeholder with the resolved ehr_id — a gateway-controlled UUID, so the
- * substitution cannot inject syntax.
+ * Rewrites the AST to one shape: every subject predicate — whichever carrier named
+ * the patient (§5.4.3) — becomes {@code e/ehr_id/value = '$$FEDERATION_EHR_ID$$'},
+ * the namespace predicates resolution consumed are dropped, subject projections are
+ * removed, and the query is rendered ONCE. Per-node dispatch is a plain string
+ * substitution of the placeholder with the resolved ehr_id — a gateway-controlled
+ * UUID, so the substitution cannot inject syntax.
  */
 public final class AqlRewriter {
 

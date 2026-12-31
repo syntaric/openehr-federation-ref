@@ -7,7 +7,7 @@ package com.syntaric.federation.identity;
  * <p>{@code reason} is operator-facing prose explaining a non-{@code RESOLVED}
  * status — which localization decision dropped this node, say. It rides the
  * existing async telemetry path into {@code meta.endpoints[].error} rather than
- * costing a synchronous audit write per node (Invariant 0), and must never
+ * costing a synchronous audit write per node, and must never
  * carry a patient identifier.
  */
 public record NodeResolution(String endpointId, String ehrId, Status status, String reason) {
@@ -23,7 +23,7 @@ public record NodeResolution(String endpointId, String ehrId, Status status, Str
         /**
          * Localization did not name this node as a candidate.
          *
-         * <p>Deliberately <b>not</b> {@code CONSENT_DENIED}. Spec §14.4: a
+         * <p><b>Not</b> {@code CONSENT_DENIED}. Spec §14.4: a
          * localization result is a set of candidates, and absence from it means
          * "holds no records here" — a where-answer, not a consent decision.
          * Reporting it as a consent denial would assert a decision no consent

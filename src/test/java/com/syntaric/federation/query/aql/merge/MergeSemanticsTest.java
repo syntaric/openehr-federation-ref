@@ -29,11 +29,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class MergeSemanticsTest {
 
     /**
-     * Column shapes as the two demo CDRs actually report them — they disagree,
-     * and that disagreement is the point of pinning both. Verified against the
-     * demo stack: EHRbase echoes the FROM alias in {@code path}, FerroEHR strips
-     * it. A fixture asserting either one alone encodes a contract only half the
-     * world satisfies, which is how the ORDER BY bug stayed invisible.
+     * Column shapes as the two demo CDRs actually report them — they disagree, so
+     * both are tested. Verified against the demo stack: EHRbase echoes the FROM alias
+     * in {@code path}, FerroEHR strips it.
      */
     private static final List<NodeOutcome.Column> EHRBASE_COLUMNS = List.of(
             new NodeOutcome.Column("start_time", "c/context/start_time/value"),

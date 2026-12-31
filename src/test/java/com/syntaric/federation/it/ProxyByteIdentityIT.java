@@ -24,9 +24,9 @@ import com.syntaric.federation.registry.SystemIdMappingRepository;
 import java.util.Map;
 
 /**
- * Plan M2 (decision #3): the /v1/ehr proxy must be byte-identical in both
- * directions, stamp the federation provenance headers, pass Location/ETag
- * through untouched, and learn creating_system_ids from what came back.
+ * The /v1/ehr proxy must be byte-identical in both directions, stamp the federation
+ * provenance headers, pass Location/ETag through untouched, and learn
+ * creating_system_ids from what came back.
  *
  * <p>Executes spec §16.3 Track 9 (an unmodified client configured only with the
  * base URL reads and writes through the gateway; no path prefix assumed; both
@@ -48,7 +48,7 @@ class ProxyByteIdentityIT extends IntegrationTestBase {
     @Tag("CP-22")
     @Tag("CP-24")
     void responseBytesAndEtagPassThroughUnmodified() {
-        // deliberately odd whitespace + unicode: any converter interference would show
+        // odd whitespace + unicode: any converter interference would show
         String body = "{\n\t\"_type\" : \"EHR\",  \"ehr_id\": {\"value\":\"" + EHR_NODE1 + "\"}, \"note\":\"żółć\"}";
         NODE_1.stubFor(get(urlPathEqualTo("/v1/ehr/" + EHR_NODE1))
                 .willReturn(aResponse().withStatus(200)

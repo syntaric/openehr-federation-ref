@@ -139,7 +139,7 @@ post_composition() {
 # query carries the canonical subject predicate the gateway resolves on
 # (spec §7.1) unless it is deliberately exercising a federation directive.
 #
-# Query bank, indexed 0..19. Slots repeat on purpose — repetition IS the
+# Query bank, indexed 0..19. Slots repeat — repetition IS the
 # weighting, and it keeps selection to a single modulo with no float maths.
 #
 # ORDER BY is written as a path ("ORDER BY c/context/start_time/value"), never

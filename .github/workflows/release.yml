@@ -1,6 +1,6 @@
 name: Release
 
-# Triggered by a semver tag. Deliberately minimal: it builds the tag, attaches
+# Triggered by a semver tag. Minimal: it builds the tag, attaches
 # the jar, and takes the release body from CHANGELOG.md.
 #
 # It uses only the workflow's own GITHUB_TOKEN — no PAT, no privileged secret

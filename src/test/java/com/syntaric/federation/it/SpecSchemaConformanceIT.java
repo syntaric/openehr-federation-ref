@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * happens to look at it.
  *
  * <p>The responses are driven through the same paths the other ITs use, but the
- * point is deliberately not the scenario: it is that each scenario's output is a
+ * point is not the scenario: it is that each scenario's output is a
  * conformant {@code RESULT_SET} / {@code OPTIONS} body. Cases were chosen to
  * exercise the schema's <em>conditional</em> rules, which a single happy-path
  * response would leave untested — an errored endpoint (requires {@code error}),

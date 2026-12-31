@@ -110,7 +110,7 @@ public class StoredQueryDefinitionController {
      * patient identifier at rest in a gateway N33 forbids to hold one; the
      * definition names the patient through a {@code $parameter} and the value
      * arrives per invocation. The same code that guards the wire guards the
-     * registry, deliberately.
+     * registry.
      */
     private static void validate(final String aql) {
         if (aql == null || aql.isBlank()) {

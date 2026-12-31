@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * A member node answered a query with a non-200 status of its own.
  *
- * <p>Distinct from a bare {@link IOException} on purpose: §11.4 fails a query
+ * <p>Distinct from a bare {@link IOException}: §11.4 fails a query
  * with {@code 424} when a node <em>answered with an error</em> and with
  * {@code 504} when it <em>did not answer</em>, so the fan-out has to be able to
  * tell the two apart at the catch site. The message is unchanged from the plain

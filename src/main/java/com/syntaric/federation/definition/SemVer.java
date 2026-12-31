@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  * A stored-query version in ITS-REST's own semver path segment, {@code x.y.z}
  * (§12.7: the registry MUST reuse it rather than invent a parallel scheme).
  *
- * <p>Strict on purpose: no pre-release or build suffix, no {@code v} prefix, no
+ * <p>Strict: no pre-release or build suffix, no {@code v} prefix, no
  * two-component form. ITS-REST resolves an omitted version to the latest, and
  * "latest" is only well-defined over versions that compare numerically.
  */
