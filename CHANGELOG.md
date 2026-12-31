@@ -5,7 +5,7 @@ version this implements — see [Versioning](CONTRIBUTING.md#versioning).
 
 ## 1.1.0 (unreleased)
 
-Tracks the spec **v1.1.0** draft: per-row provenance without pinning the node
+Tracks spec **v1.1.0**: per-row provenance without pinning the node
 set. `federation.spec_version` reports `"1.1"`, and the vendored schemas were
 re-copied from the spec 1.1.0 tree (`row_endpoints`, `federation-aql/1.1/`
 `$id`s).
@@ -55,9 +55,9 @@ Tracks the specification from the SEC review amendments of 2026-09-28 up to
 its approval as **v1.0.0** by the openEHR Specifications Editorial Committee
 (SEC) on 2026-10-12. The spec changed the wire contract in its 0.9.x line
 without moving `spec_version`, so for a while a client could not detect the
-changes below from `OPTIONS {base}/`. Spec 1.0.0 paid that bump: this gateway
-now reports `"1.0"`, and `"1.0"` is the first value that unambiguously means
-the amended contract. A gateway reporting `"0.9"` may be either shape.
+changes below from `OPTIONS {base}/`. This gateway now reports `"1.0"`, the
+first value that unambiguously means the amended contract. A gateway reporting
+`"0.9"` may be either shape.
 
 ### Changed
 
