@@ -14,10 +14,9 @@ patient identifier.
 
 ## What this is
 
-The specification's reference implementation. It exists to show that the
-specification is implementable, and to be precise about *how* — which is why the
-conformance matrix mirrors spec §17 one-to-one and fails the build when coverage
-regresses.
+The specification's reference implementation. It shows that the specification
+can be implemented, and how. The conformance matrix mirrors spec §17 one-to-one,
+and the build fails when coverage regresses.
 
 - **AQL fan-out** with subject→`ehr_id` rewriting, an identifier hygiene gate,
   result merge, `meta.federation.endpoints` provenance per node (N40), and
@@ -41,51 +40,40 @@ regresses.
 
 ## What this is not
 
-This is a reference implementation: complete and conformant with respect to
-§1–§18 of the specification, and deliberately minimal with respect to everything
-else. It ships no operator console, no telemetry store, no health monitoring,
-and no regional Annex B adapters. Those are deployment concerns the
-specification does not define, and this repository does not have opinions about
-them.
+It implements §1–§18 of the specification and little else. It has no operator
+console, no telemetry store, no health monitoring and no regional Annex B
+adapters: the specification leaves those to the deployment.
 
-Three consequences worth stating up front:
+Before you deploy it:
 
 - **It does not authenticate its callers.** There is no inbound auth of any
   kind, in any profile. The specification defines the federation tier's
   behaviour, not who may invoke it, and authorization models differ by
   jurisdiction and deployment. **Anything that can reach this port can query the
-  federation — put it behind your own access control.** The gateway is built to
-  sit there: it forwards `Authorization` to member nodes untouched. That
-  includes `PUT /v1/definition/query/**`: anyone who can reach the port can
-  store a named query, as with every other route. The §13.4 decisions this
-  leaves to a deployment are written out in [docs/security.md](docs/security.md).
+  federation, so put it behind your own access control.** That includes
+  `PUT /v1/definition/query/**`: anyone who can reach the port can store a named
+  query. The gateway forwards `Authorization` to member nodes unchanged. The
+  §13.4 decisions this leaves to a deployment are in
+  [docs/security.md](docs/security.md).
 - **The member registry has no write API.** It is applied from a document at
-  startup. An `/admin/**` surface would need its own authorization story, which
-  is the same decision as above. (The stored-*query* registry is different: its
-  write API is ITS-REST's own, and holds AQL text, never membership.)
-- **There is no consent service, and none is required.** N27a is explicit that a
-  deployment without one is fully conformant — consent is enforced at each
-  member node under N27, which is where the specification puts that obligation.
+  startup. A write API would need authorization, which is left to the deployment
+  as above. The stored-*query* registry does have one, defined by ITS-REST. It
+  holds AQL text and no membership.
+- **There is no consent service, and none is required.** Under N27a a deployment
+  without one is fully conformant. Consent is enforced at each member node
+  (N27).
 
 ## Specification conformance
 
 Conformant with respect to **§1–§18**, the normative body of *Proposal for
-Federation Tier with AQL* v1.1.0 (Antora component `federation-aql`, CC0), a
-draft under SEC review that extends 1.0.0, which the openEHR Specifications
-Editorial Committee (SEC) approved on 2026-10-12; 1.0.1 was a routing erratum
-to that text.
-Building this gateway is what the specification's earlier 0.9.0 release-candidate
-status rested on: every section of that normative body has been implemented here.
+Federation Tier with AQL* v1.1.0 (Antora component `federation-aql`, CC0),
+approved by the openEHR Specifications Editorial Committee (SEC) on 2026-10-12.
+Every section of that normative body is implemented here.
 
-The claim is machine-checked: `ConformanceMatrixTest` requires every point in
-CP-1..CP-42 to be covered by a tagged test or explicitly deferred with a reason.
-All four deferrals are node-side, operator or deployment obligations that a
-gateway test suite cannot verify. CP-39 and CP-40 arrived with the
-specification's SEC amendments after 0.9.0, together with a breaking change to
-the result envelope (`meta.federation.*`) and the all-or-nothing default; 1.0.0
-is that amended text, approved, 1.0.1 corrects its routing of EHR-scoped version
-requests, 1.1.0 adds per-row provenance (CP-41, CP-42), and this build tracks
-it — see
+`ConformanceMatrixTest` checks this: every point in CP-1..CP-42 has to be covered
+by a tagged test or deferred with a reason. All four deferrals are node-side,
+operator or deployment obligations that a gateway test suite cannot verify. What
+changed with each version of the specification is in
 [CHANGELOG.md](CHANGELOG.md).
 
 ```bash
@@ -107,7 +95,7 @@ nodes, so a single query returns merged rows from two different CDR products.
 ```bash
 BASE=http://localhost:8080
 
-# Self-description — no credentials needed, by design (N30).
+# Self-description, no credentials needed (N30).
 curl -s -X OPTIONS $BASE/v1/ | jq
 
 # One query, two CDR products, merged.
@@ -118,7 +106,7 @@ curl -s -X POST $BASE/v1/query/aql \
 ```
 
 > The demo stack ships a published encryption key and member CDRs with their own
-> authentication disabled. It is a demonstration, never a deployment base.
+> authentication disabled. Do not use it as the base of a deployment.
 
 More: [docs/running.md](docs/running.md).
 
@@ -141,10 +129,9 @@ One Spring Boot application over one Postgres. It holds no clinical data: every
 record it returns was fetched from a member node during the request that
 returned it.
 
-The boundaries that matter are enforced by ArchUnit rather than described in
-prose — in particular **Invariant 0**: a federated query does no synchronous
-database work. Nothing on that path records anything, because audit is
-explicitly out of scope in the specification (§2.2).
+ArchUnit tests enforce the package boundaries and **Invariant 0**: a federated
+query does no synchronous database work. Nothing on that path records anything,
+as audit is out of scope in the specification (§2.2).
 
 [docs/architecture.md](docs/architecture.md).
 
@@ -154,17 +141,15 @@ Concrete national services — record locators, consent authorities — live in 
 specification's *informative* Annex B, and §2.4 provides for a region supplying
 a different Annex B without touching §1–§18.
 
-So this repository ships the seam rather than the adapters: the
-`PatientLocalizationService` SPI, plus two stubs that document how to implement
-one. The stubs are the best starting point.
+This repository has the `PatientLocalizationService` SPI and two stubs that
+document how to implement an adapter. Start from one of the stubs.
 
 [docs/adapters.md](docs/adapters.md).
 
 ## Contributing
 
-Contributions are welcome. Two things shape them here: cite the specification by
-§, N-number or CP-number, and **a change to federation behaviour must move the
-conformance matrix**.
+Contributions are welcome. Cite the specification by §, N-number or CP-number.
+**A change to federation behaviour must move the conformance matrix.**
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
