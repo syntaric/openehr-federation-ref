@@ -46,13 +46,8 @@ makes it.
 
 ### Invariant 0: nothing slow or stateful on the clinical path
 
-`fanOutReachesNoPersistence` is the structural form of a rule worth stating
-outright: **a federated query must not do synchronous database work.**
-
-This is a regression guard, not a hypothetical. Latency sampling once called
-into the registry from the dispatch thread — an INSERT, a SELECT and an UPDATE
-per node per query. It was exception-wrapped, so it satisfied "never fail", and
-nothing noticed it violated "never delay".
+**A federated query must not do synchronous database work**, because that would
+delay every query. `fanOutReachesNoPersistence` checks it.
 
 Nothing on this path records anything. Per-node latency and status leave with
 the response in `meta.federation.endpoints` (N40) and are not persisted;
@@ -210,7 +205,7 @@ it:
 operative deployment constraint.
 
 An `/admin/**` write surface would need the authorization story this build
-deliberately does not have, so the member registry is deployment configuration
+does not have, so the member registry is deployment configuration
 applied from a document at startup. The specification's only defined
 introspection surface is the N30 self-description, and that is what this
 implements. The stored-query registry is the one write API the gateway does

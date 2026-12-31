@@ -233,7 +233,7 @@ specification authors.
 and omitted for the four settled before any request existed to time. A `0` there
 would read as "answered instantly" (§9.5, N40).
 
-The distinction between these is load-bearing and is not cosmetic: reporting a
+The distinction between these matters: reporting a
 node that merely holds no records as `consent-denied` asserts a decision no
 consent authority ever made, and reporting it as `excluded` asserts that some
 authority ruled it out when none did.

@@ -4,15 +4,14 @@ package com.syntaric.federation.registry;
 import java.util.Map;
 
 /**
- * A registry row cannot be hard-deleted because other rows still reference it
- * (plan 3 §A1).
+ * A registry row cannot be hard-deleted because other rows still reference it.
  *
  * <p>Carries the per-table reference counts rather than a bare message: the
  * operator's next question is always "referenced by what, and how much?", and
  * the answer decides whether they wait, clean up, or take the soft path
  * ({@code status: "excluded"}) the problem detail points at.
  *
- * <p>Deliberately not a {@code FederationException}: this is an operator-console
+ * <p>Not a {@code FederationException}: this is an operator-console
  * conflict with its own problem shape, not a federation error, and it must never
  * be rendered in the openEHR error body.
  */

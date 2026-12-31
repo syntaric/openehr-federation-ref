@@ -24,11 +24,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Byte-identical single-node pass-through (plan decision #3, N22/N31): the
- * request and response bodies are streamed raw — no message converters, no
- * content rewriting — only hop-by-hop headers are stripped and the client's
- * Authorization header is replaced by the endpoint's outbound auth profile.
- * {@code Location} and {@code ETag} pass through unmodified.
+ * Byte-identical single-node pass-through (N22/N31): the request and response bodies
+ * are streamed raw — no message converters, no content rewriting — only hop-by-hop
+ * headers are stripped and the client's Authorization header is replaced by the
+ * endpoint's outbound auth profile. {@code Location} and {@code ETag} pass through
+ * unmodified.
  */
 @Service
 public class ProxyService {

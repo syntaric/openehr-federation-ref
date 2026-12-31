@@ -17,11 +17,10 @@ import java.util.List;
  * someone asked about this patient — which is precisely what a regional record
  * locator exists to prevent.
  *
- * <p>The conditional is <b>load-bearing, not decorative</b>. Without it this
- * is an unconditional bean and adding any second
- * {@link PatientLocalizationService} fails the context at startup with
- * {@code NoUniqueBeanDefinitionException}. {@code matchIfMissing = true} keeps
- * a deployment that has never heard of {@code federation.localization} working
+ * <p><b>The conditional is needed.</b> Without it this is an unconditional bean and
+ * adding any second {@link PatientLocalizationService} fails the context at startup
+ * with {@code NoUniqueBeanDefinitionException}. {@code matchIfMissing = true} keeps a
+ * deployment that has never heard of {@code federation.localization} working
  * unchanged.
  */
 @Component

@@ -151,8 +151,7 @@ class ConformanceMatrixTest {
         Set<String> all = allConformancePoints();
         Set<String> covered = coveredTags("CP-");
 
-        // sanity: no invented CP tags. With classpath scanning this now sees
-        // every tagged class, so plan-milestone numbers cannot hide here.
+        // sanity: no invented CP tags. With classpath scanning this sees every tagged class.
         assertThat(covered).allSatisfy(cp -> assertThat(all).contains(cp));
         // a deferred CP must not silently gain a tag (stale deferral)
         assertThat(covered).doesNotContainAnyElementsOf(DEFERRED.keySet());
@@ -378,11 +377,10 @@ class ConformanceMatrixTest {
 
     /**
      * Guards the tag namespace itself: a {@code @Tag} that looks like a spec
-     * identifier must be one. Plan-milestone tags use the {@code M-n} form so
-     * the CP namespace stays exclusively the spec's.
+     * identifier must be one.
      */
     @Test
-    void specTagNamespaceIsNotPollutedByPlanMilestones() {
+    void specTagNamespaceHoldsOnlySpecIdentifiers() {
         Set<String> invented = new TreeSet<>();
         Set<String> valid = new TreeSet<>(allConformancePoints());
         valid.addAll(allTracks());
@@ -405,8 +403,7 @@ class ConformanceMatrixTest {
             }
         }
         assertThat(invented)
-                .withFailMessage("Tags in the spec namespace that are not spec identifiers: %s. "
-                        + "Plan-milestone tags must use the M-n form.", invented)
+                .withFailMessage("Tags in the spec namespace that are not spec identifiers: %s", invented)
                 .isEmpty();
     }
 }

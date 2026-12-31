@@ -51,10 +51,9 @@ public class SmartBackendServicesAuthProvider extends TokenAcquiringAuthProvider
     /**
      * Parsed signing keys, by PEM.
      *
-     * <p>{@code parsePrivateKey} used to run on every exchange, inside the token
-     * cache's {@code compute} — i.e. an RSA key parse while holding a lock on
-     * the map every federated request consults. It is deterministic and the
-     * input set is small (one PEM per endpoint), so it is cached.
+     * <p>Cached, because an exchange runs inside the token cache's {@code compute},
+     * which locks a map that every federated request consults. There is one PEM per
+     * endpoint.
      */
     private final Map<String, RSAPrivateKey> parsedKeys = new ConcurrentHashMap<>();
 

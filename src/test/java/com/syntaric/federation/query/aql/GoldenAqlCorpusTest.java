@@ -31,9 +31,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Plan M3 verification: every golden case pins the EXACT per-node wire AQL
- * (or the exact rejection code) for one façade AQL. The corpus is the contract
- * of the rewrite envelope — any renderer/rewriter drift fails here first.
+ * Every golden case pins the EXACT per-node wire AQL (or the exact rejection code)
+ * for one façade AQL. The corpus is the contract of the rewrite envelope — any
+ * renderer/rewriter drift fails here first.
  *
  * <p>Executes spec §16.3 Track 2: the gateway resolves {@code subject} to a
  * per-node {@code ehr_id} and dispatches AQL keyed on it, and nodes never

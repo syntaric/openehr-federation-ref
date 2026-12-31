@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Optional;
 
-/** Registry-backed addressing (mCSD stays a named SPI slot, unimplemented in v1). */
+/** Registry-backed addressing (mCSD is not implemented). */
 @Component
 public class RegistryAddressingService implements NodeAddressingService {
 
@@ -40,7 +40,7 @@ public class RegistryAddressingService implements NodeAddressingService {
      * Credentials are resolved <b>here</b>, where the endpoint row is already in
      * hand, rather than inside the auth provider. The decrypt is one AES-GCM
      * operation over a short string and it happens once per descriptor, so the
-     * clinical path gains no query and no per-request work (Invariant 0); the
+     * clinical path gains no query and no per-request work; the
      * alternative — a provider that looks the endpoint up again — would add a
      * registry read to every federated call.
      */

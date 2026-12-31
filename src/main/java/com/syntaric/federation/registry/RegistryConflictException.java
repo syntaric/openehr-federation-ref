@@ -3,7 +3,7 @@ package com.syntaric.federation.registry;
 
 /**
  * A registry write conflicts with what is already there — a duplicate id, or a
- * {@code system_id} already claimed by another node (plan 3 §A1). Rendered as
+ * {@code system_id} already claimed by another node. Rendered as
  * <b>409</b>.
  *
  * <p>Raised ahead of the insert rather than translated from the database's

@@ -20,9 +20,8 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Plan M4/M5/M8 scenario matrix over three WireMock CDRs: merge semantics,
- * partial results, timeouts, targeting, dedup and identifier hygiene as seen
- * from the node side.
+ * Scenario matrix over three WireMock CDRs: merge semantics, partial results,
+ * timeouts, targeting, dedup and identifier hygiene as seen from the node side.
  *
  * <p>Executes spec §16.3 Track 1 (an unmodified client gets a single-CDR-shaped
  * result), Track 3 (the endpoint directive selects the node set) and Track 4
@@ -33,9 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * the default, so a node that was asked and did not answer fails the query
  * (504) and one that answered with an error fails it (424) — with the envelope
  * still in the error body. The tests that want the partial rows opt in with
- * {@code openEHR-federation-completeness: partial}. The earlier ambiguity
- * between §11.2 and §11.4 that this class used to note is resolved by that
- * amendment.
+ * {@code openEHR-federation-completeness: partial}.
  */
 @Tag("TRACK-1")
 @Tag("TRACK-3")
@@ -342,7 +339,7 @@ class FederatedQueryIT extends IntegrationTestBase {
         JsonNode body = response.getBody();
         assertThat(body.get("error").asText()).isEqualTo("FED_INCOMPLETE");
         assertThat(body.get("message").asText()).contains("node_2").contains("partial");
-        // no rows on a failing response — the point of failing closed
+        // no rows on a failing response
         assertThat(body.has("rows")).isFalse();
         JsonNode meta = body.get("meta").get("federation");
         assertThat(meta.get("complete").asBoolean()).isFalse();

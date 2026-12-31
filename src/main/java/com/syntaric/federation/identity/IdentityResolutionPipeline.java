@@ -90,11 +90,11 @@ public class IdentityResolutionPipeline {
      * turns whatever comes back — including a hang — into a
      * {@link LocalizationResult}.
      *
-     * <p>The timeout is the point. {@code resolve} already executes inside the
-     * clinical {@code TimeoutBudget}, so an unbounded call to a national index
-     * would spend the fan-out's allowance and member nodes would start
-     * reporting {@code time-out} for a reason that has nothing to do with them.
-     * Bounding it here means a slow localizer fails as a localizer.
+     * <p>The timeout matters: {@code resolve} already executes inside the clinical
+     * {@code TimeoutBudget}, so an unbounded call to a national index would spend the
+     * fan-out's allowance and member nodes would start reporting {@code time-out} for
+     * a reason that has nothing to do with them. Bounding it here means a slow
+     * localizer fails as a localizer.
      */
     private LocalizationResult localize(final PatientToken token, final List<EndpointDescriptor> targets) {
         final FederationProperties.Localization config = properties.localization();
@@ -186,7 +186,7 @@ public class IdentityResolutionPipeline {
             bindings.save(new ResolutionBinding(
                     cached.map(ResolutionBinding::id).orElse(null),
                     refHash, endpoint.nodeId(),
-                    // Deliberately drops any cached ehr_id: a node we are not
+                    // Drops any cached ehr_id: a node we are not
                     // permitted to ask must not keep a usable handle to the
                     // patient lying around in our own database.
                     null, ResolutionBinding.CONSENT_DENIED, now, expires));

@@ -38,7 +38,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * that source alone, or a partial document would silently drop live sources out
  * of the federation.
  *
- * <p>These assertions are transport-agnostic on purpose. They previously ran
+ * <p>These assertions are transport-agnostic. They previously ran
  * against an admin REST endpoint and now drive {@link RegistryBootstrapLoader}
  * against a file; what is being pinned is the import semantics, which are the
  * same either way.

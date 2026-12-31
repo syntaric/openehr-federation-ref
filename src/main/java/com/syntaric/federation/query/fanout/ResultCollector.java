@@ -14,12 +14,8 @@ import java.util.concurrent.TimeUnit;
  * budget expires. After {@link #close()} late {@link #offer}s become no-ops: the
  * answer arrived past the budget and the envelope has already been decided.
  *
- * <p>This class used to carry a latency sink invoked on every offer, which put a
- * synchronous {@code INSERT + SELECT + UPDATE} on the dispatch thread — the
- * Invariant 0 breach M2 exists to remove. Latency now travels out with the
- * outcome itself, to be reported or persisted off the request path; a late
- * answer's latency is lost along with its rows, which is the correct trade (a
- * sample nobody waited for is worth less than a dispatch thread doing no I/O).
+ * <p>Latency travels out with the outcome itself, to be reported or persisted off the
+ * request path; a late answer's latency is lost along with its rows.
  */
 public final class ResultCollector {
 

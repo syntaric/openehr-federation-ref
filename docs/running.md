@@ -19,7 +19,7 @@ nodes — EHRbase and FerroEHR — each with its own database. A one-shot
 `seed-demo` service then creates the demo EHRs and loads one composition per
 patient per node.
 
-Two demo patients have records on **both** nodes, which is the whole point: a
+Two demo patients have records on **both** nodes, so a
 single query returns merged rows from two different CDR products.
 
 > The gateway performs no inbound authentication — see

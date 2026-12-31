@@ -14,7 +14,7 @@ import java.util.List;
  * <b>Unimplemented reference stub for a regional record-locator binding.</b>
  *
  * <p>This class is a worked example of the extension point described in spec
- * §2.4, not a working adapter. It ships deliberately empty, and the reasons are
+ * §2.4, not a working adapter. It ships empty, and the reasons are
  * worth reading before replacing it.
  *
  * <h2>Why this is a stub</h2>
@@ -41,7 +41,7 @@ import java.util.List;
  *       which may need pseudonymisation before it leaves this process.</li>
  *   <li><b>Call the regional service</b> with the deployment's own credentials,
  *       inside the budget at {@code federation.localization.timeout}. That budget is
- *       separate from the fan-out budget on purpose: this call happens inside the
+ *       separate from the fan-out budget: this call happens inside the
  *       clinical request, and a slow index must not silently consume the
  *       allowance member nodes are relying on.</li>
  *   <li><b>Map its answer back to endpoint ids</b> — see "Identifier mapping"
@@ -104,7 +104,7 @@ import java.util.List;
  * exists to provide — and it would do it quietly, at the moment the operator
  * believed they had just switched that property on.
  *
- * <p>Failing closed is the honest answer: this deployment is configured for a
+ * <p>So it fails closed: this deployment is configured for a
  * localizer that cannot answer.
  *
  * @see com.syntaric.federation.identity.impl.AllNodesLocalizationService the conformant

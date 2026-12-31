@@ -22,10 +22,9 @@ import static org.assertj.core.api.Assertions.assertThat;
  * all-or-nothing, and {@code OPTIONS} MUST say so — with no {@code opt_in}
  * block, since there is nothing to opt into.
  *
- * <p>Forks a Spring context for one property. That is the cost of testing the
- * mandatory reject path honestly: the default build offers the mode, and a
- * rejection that only exists in a unit test of the filter would leave the
- * OPTIONS half unverified.
+ * <p>Forks a Spring context for one property. The default build offers the mode, and
+ * a rejection that only exists in a unit test of the filter would leave the OPTIONS
+ * half unverified.
  */
 class BestEffortNotOfferedIT extends IntegrationTestBase {
 

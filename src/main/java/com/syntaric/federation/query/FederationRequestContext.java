@@ -9,7 +9,7 @@ import java.util.UUID;
  * Per-request federation context parsed from the {@code openEHR-federation-*}
  * and {@code Prefer} headers, plus the identity of the request itself.
  *
- * <p>Two identifiers, on purpose. {@code requestId} is minted by the gateway for
+ * <p>Two identifiers. {@code requestId} is minted by the gateway for
  * every request and is the key anything recorded about it hangs off; it is
  * never taken from the client, so nothing a caller sends can collide with or
  * overwrite another request's record. {@code correlationId} is what the

@@ -41,7 +41,7 @@ public record FederationProperties(
      * How the federation registry is populated at startup.
      *
      * <p>This build exposes no registry write API, so a bootstrap document is the
-     * only way in. That is a deliberate scope choice rather than an omission: any
+     * only way in. Any
      * {@code /admin/**} path needs an authorization story, and the specification's
      * only defined introspection surface is the N30 self-description.
      */
@@ -79,7 +79,7 @@ public record FederationProperties(
              * not that we host it — a deployment serves the key set from wherever its
              * PKI already lives and points this there.
              *
-             * <p>Unset means we declare no location, which is honest but leaves a node
+             * <p>Unset means we declare no location, which leaves a node
              * unable to verify without an out-of-band arrangement.
              */
             String jwksUri) {
@@ -136,11 +136,11 @@ public record FederationProperties(
              * unreachable localizer as "no node may be asked", because the whole
              * point of localization is that the federation must not learn who asked
              * about a patient. {@code ask-all} trades that privacy property for
-             * availability and is a deliberate, audited deployment choice.
+             * availability. The choice is audited.
              */
             @DefaultValue("closed") OnFailure onFailure,
             /**
-             * Localization's own budget, deliberately <b>not</b> drawn from
+             * Localization's own budget, <b>not</b> drawn from
              * {@link Timeouts#overallBudget}. The localization call happens inside
              * the clinical request, so without a separate bound a slow national
              * service silently eats the fan-out allowance and member nodes start
@@ -176,7 +176,7 @@ public record FederationProperties(
     /**
      * Credentials the gateway uses when calling <b>out</b> to member nodes.
      *
-     * <p>There is deliberately nothing here about inbound authentication. This
+     * <p>There is nothing here about inbound authentication. This
      * build does not authenticate its own callers: the specification defines the
      * federation tier's behaviour, not who is allowed to reach it, and an access
      * control model is a deployment concern that varies by jurisdiction. A
@@ -202,13 +202,9 @@ public record FederationProperties(
              */
             String registrySecretKey) {
 
-        // federation.security.smart.* used to live here: one client id, one token
-        // endpoint and one signing key for the whole federation. It is gone
-        // rather than kept as a fallback, because a single outbound identity is
-        // wrong the moment nodes are separately operated — which is the premise
-        // of federating at all. A token minted by node A's authorization server
-        // is rejected by node B on iss/aud, or worse, accepted. Outbound
-        // credentials are now per-endpoint registry data.
+        // There is no client id, token endpoint or signing key here for the whole
+        // federation: nodes that are operated separately have authorization servers
+        // of their own. Outbound credentials are per-endpoint registry data.
     }
 
 }

@@ -9,6 +9,6 @@ public interface SystemIdMappingRepository extends ListCrudRepository<SystemIdMa
 
     List<SystemIdMapping> findByNodeId(final String nodeId);
 
-    /** Reference count for the node delete policy (plan 3 §A1). */
+    /** Reference count for the node delete policy. */
     long countByNodeId(final String nodeId);
 }

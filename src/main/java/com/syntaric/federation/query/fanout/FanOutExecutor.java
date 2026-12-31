@@ -28,13 +28,9 @@ import java.util.concurrent.Executors;
  * and their late answers are discarded by the closed collector.
  *
  * <p><b>This class performs no database work of any kind, and must not start.</b>
- * It used to call {@code RegistryService.recordLatency()} on every node answer —
- * an INSERT, a {@code findTop100…} SELECT and an endpoint UPDATE, per node per
- * query, on the dispatch thread. That was the pre-existing Invariant 0 breach;
- * latency now leaves with {@link NodeOutcome#latencyMs()}, for the caller to
- * read off the response or a listener to persist off the request path. The absence of any
- * registry dependency here is the point, and {@code FanOutNoDbWritesTest} pins
- * it — a constructor argument is much harder to re-add unnoticed than a call.
+ * Latency leaves with {@link NodeOutcome#latencyMs()}, for the caller to read off the
+ * response or a listener to persist off the request path.
+ * {@code FanOutNoDbWritesTest} checks that this class has no registry dependency.
  */
 @Component
 public class FanOutExecutor {
@@ -52,7 +48,7 @@ public class FanOutExecutor {
                                      final TimeoutBudget budget,
                                      final String inboundAuthorization) {
         final ResultCollector collector = new ResultCollector(specs.size());
-        // Deliberately NOT try-with-resources: ExecutorService.close() would await
+        // NOT try-with-resources: ExecutorService.close() would await
         // in-flight node calls past the budget. Abandoned virtual threads run to
         // completion on their own; the closed collector discards their answers.
         final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
@@ -100,9 +96,9 @@ public class FanOutExecutor {
         } catch (final HttpTimeoutException e) {
             collector.offer(NodeOutcome.timeout(spec.endpointId(), elapsedMs(start), client.queryUrl()));
         } catch (final NodeHttpErrorException e) {
-            // Order is load-bearing: this is an IOException, so the clause below
-            // would swallow it as "unreachable" and a node that answered 500
-            // would fail the query with 504 instead of §11.4's 424.
+            // Order matters: this is an IOException, so the clause below would
+            // swallow it as "unreachable" and a node that answered 500 would fail the
+            // query with 504 instead of §11.4's 424.
             collector.offer(NodeOutcome.nodeError(spec.endpointId(), elapsedMs(start),
                     e.status(), e.body(), client.queryUrl()));
         } catch (final IOException e) {

@@ -57,7 +57,7 @@ Add the constant to `FederationProperties.Localization.Mode`. Only
 
 ### 2. Call your service, inside its own budget
 
-`federation.localization.timeout` (default 3s) is deliberately separate from the
+`federation.localization.timeout` (default 3s) is separate from the
 fan-out budget: this call happens inside the clinical request, and without its
 own bound a slow national service silently eats the allowance, after which
 member nodes start reporting `time-out` for a reason that has nothing to do with

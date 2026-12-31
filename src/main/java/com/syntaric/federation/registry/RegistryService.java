@@ -188,9 +188,9 @@ public class RegistryService {
         incidents.save(new IntegrityIncident(null, IntegrityIncident.TYPE_EHR_ID_COLLISION, detail, Instant.now()));
     }
 
-    // ---- admin CRUD (plan 3 §A1) ---------------------------------------------
+    // ---- admin CRUD ---------------------------------------------
 
-    /** Endpoint dialect. Single-valued today, so the server sets it (§A3). */
+    /** Endpoint dialect. Single-valued today, so the server sets it. */
     public static final String DEFAULT_CONNECTION_TYPE = "openehr-rest";
 
     @Transactional
@@ -254,7 +254,7 @@ public class RegistryService {
                 "ehrIndexEntries", ehrNodeIndex.countByNodeId(nodeId),
                 "resolutionBindings", resolutionBindings.countByNodeId(nodeId),
                 "systemIdMappings", systemIdMappings.countByNodeId(nodeId)));
-        // node_identifier is deliberately absent from that count. It is operator
+        // node_identifier is absent from that count. It is operator
         // configuration that cascades on delete, not learned data whose loss
         // would misroute anything — blocking on it would make a node undeletable
         // for the sole reason that someone told the registry its URA.
@@ -325,15 +325,14 @@ public class RegistryService {
 
     /**
      * Updates an endpoint. {@code connection_type} and {@code latency_p50_ms} are
-     * carried over rather than accepted: the first is server-owned (§A3), the
+     * carried over rather than accepted: the first is server-owned, the
      * second is measured, and letting a form round-trip either would let an edit
      * quietly discard observed data.
      *
      * <p>Credentials are the opposite — operator-owned, so they are accepted —
      * with one asymmetry for the two secret fields: null means <b>keep the
-     * stored value</b>, because the UI never holds a secret it can echo back
-     * (M0's write-only contract), so "absent" is what an unchanged form sends.
-     * An explicit empty string clears.
+     * stored value</b>, because the UI never holds a secret it can echo back,
+     * so "absent" is what an unchanged form sends. An explicit empty string clears.
      */
     @Transactional
     public Endpoint updateEndpoint(final String endpointId, final String nodeId, final String baseUrl,
@@ -445,7 +444,7 @@ public class RegistryService {
 
     /**
      * Bootstraps or migrates a registry from the same JSON shape
-     * {@code GET /admin/registry} returns (plan 3 §A2.1).
+     * {@code GET /admin/registry} returns.
      *
      * <p>Idempotent per id: an existing row is updated, an unknown one inserted,
      * and rows absent from the document are <b>left alone</b>. Nothing is ever
@@ -543,9 +542,8 @@ public class RegistryService {
      * to, and every federated query to those endpoints would fail with "No
      * outbound auth provider for profile 'smart'".
      *
-     * <p>Normalising here rather than rejecting is deliberate: the document is
-     * operator configuration, and an import is a command to apply it, not an
-     * exam. The suffix form is dropped for the
+     * <p>Normalised rather than rejected, because the document is operator
+     * configuration. The suffix form is dropped for the
      * reason {@code OutboundAuthProviders} gives — it never selected anything.
      */
     private static String migrateLegacyProfile(final String authProfile) {
@@ -639,9 +637,7 @@ public class RegistryService {
 
     // ---- latency -------------------------------------------------------------
     //
-    // recordLatency() used to live here and was called by FanOutExecutor on the
-    // request thread — INSERT + findTop100 SELECT + endpoint UPDATE, per node per
-    // query. That was the Invariant 0 breach M2 removes (plan 3 lines 86–96).
+    // Nothing here records latency: that would be database work on the request thread.
     //
     // endpoint.latency_p50_ms is registry data in this build: nothing here
     // aggregates observed latency into it, because that is a telemetry concern

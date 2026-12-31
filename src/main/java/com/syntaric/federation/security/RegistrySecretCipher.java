@@ -85,7 +85,7 @@ public class RegistrySecretCipher {
      * @param stored stored form, or null
      * @return the plaintext, or null when {@code stored} is null/blank
      * @throws RegistrySecretException when the value cannot be decrypted —
-     *         deliberately loud. Returning null for an undecryptable secret
+     *         loud. Returning null for an undecryptable secret
      *         would silently turn a key misconfiguration into "this endpoint has
      *         no credentials", i.e. every federated query to it unauthorized,
      *         with nothing in the logs naming the real cause.

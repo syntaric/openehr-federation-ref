@@ -12,6 +12,6 @@ public interface EhrNodeIndexRepository extends ListCrudRepository<EhrNodeIndexE
 
     Optional<EhrNodeIndexEntry> findByEhrIdAndNodeId(final String ehrId, final String nodeId);
 
-    /** Reference count for the node delete policy (plan 3 §A1). */
+    /** Reference count for the node delete policy. */
     long countByNodeId(final String nodeId);
 }

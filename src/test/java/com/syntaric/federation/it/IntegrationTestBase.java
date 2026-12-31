@@ -27,10 +27,9 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMoc
  * one, node_3 is the failing one.
  *
  * <p>Registry rows are inserted through {@link RegistryFixture} rather than
- * declared as {@code federation.registry.*} properties: YAML seeding was deleted in M1
- * (plan 3 §A2), so the fixtures now go in through the same door the admin API
- * uses. Inbound security is disabled here; identity resolution is the static
- * dev/test resolver.
+ * declared as {@code federation.registry.*} properties: there is no YAML seeding, so
+ * the fixtures go in through the same door the admin API uses. Inbound security is
+ * disabled here; identity resolution is the static dev/test resolver.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public abstract class IntegrationTestBase {
@@ -89,9 +88,9 @@ public abstract class IntegrationTestBase {
      *
      * <p>Runs per test rather than once per class: the ITs share a Spring context
      * but each gets a fresh expectation of what the registry contains, and a test
-     * that edits or deletes a row (M1 adds several) must not leave the next one
-     * running against a registry it did not set up. The inserts are upserts, so
-     * repeating them is cheap and idempotent.
+     * that edits or deletes a row must not leave the next one running against a
+     * registry it did not set up. The inserts are upserts, so repeating them is cheap
+     * and idempotent.
      */
     @BeforeEach
     void seedRegistry() {
@@ -170,7 +169,7 @@ public abstract class IntegrationTestBase {
     // helpers do the name→index lookup once, so a test still reads as "the value
     // of start_time in this row" rather than as an index nobody can check.
     //
-    // Doing the lookup rather than hard-coding an index is deliberate: an index
+    // Looked up rather than hard-coded: an index
     // literal would keep passing even if the gateway transposed two columns,
     // which is exactly the class of defect positional rows introduce.
 
